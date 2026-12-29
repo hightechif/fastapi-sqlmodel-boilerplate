@@ -6,7 +6,7 @@ from contextlib import asynccontextmanager
 
 from app.db.session import create_db_and_tables
 from app.api.v1 import unit
-from app.core.logging import setup_logging
+from app.core.logger import setup_logging
 
 
 @asynccontextmanager

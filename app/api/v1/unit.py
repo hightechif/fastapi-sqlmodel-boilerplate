@@ -66,7 +66,7 @@ def delete_unit(
     unit_id: int,
     session: Session = Depends(get_session)
 ):
-    """Delete an unit"""
+    """Delete a unit"""
     success = crud.delete_unit(session=session, unit_id=unit_id)
     if not success:
         raise HTTPException(

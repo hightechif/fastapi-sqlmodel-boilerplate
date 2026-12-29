@@ -1,5 +1,4 @@
 """Database configuration and session management"""
-import os
 from sqlmodel import SQLModel, create_engine, Session
 from app.core.config import settings
 

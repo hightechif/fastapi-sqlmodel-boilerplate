@@ -1,5 +1,6 @@
 """CRUD operations for database models"""
-from typing import List, Optional
+from typing import Optional, Sequence
+
 from sqlmodel import Session, select
 from app.models.unit import Unit
 from app.db.schema import UnitCreate, UnitUpdate
@@ -19,7 +20,7 @@ def get_unit(session: Session, unit_id: int) -> Optional[Unit]:
     return session.get(Unit, unit_id)
 
 
-def get_units(session: Session, skip: int = 0, limit: int = 100) -> List[Unit]:
+def get_units(session: Session, skip: int = 0, limit: int = 100) -> Sequence[Unit]:
     """Get a list of units with pagination"""
     statement = select(Unit).offset(skip).limit(limit)
     results = session.exec(statement)
@@ -31,12 +32,12 @@ def update_unit(session: Session, unit_id: int, unit_update: UnitUpdate) -> Opti
     db_unit = session.get(Unit, unit_id)
     if not db_unit:
         return None
-    
+
     # Update only provided fields
     unit_data = unit_update.model_dump(exclude_unset=True)
     for key, value in unit_data.items():
         setattr(db_unit, key, value)
-    
+
     session.add(db_unit)
     session.commit()
     session.refresh(db_unit)
@@ -44,11 +45,11 @@ def update_unit(session: Session, unit_id: int, unit_update: UnitUpdate) -> Opti
 
 
 def delete_unit(session: Session, unit_id: int) -> bool:
-    """Delete an unit from the database"""
+    """Delete a unit from the database"""
     db_unit = session.get(Unit, unit_id)
     if not db_unit:
         return False
-    
+
     session.delete(db_unit)
     session.commit()
     return True
